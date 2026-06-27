@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   IZGARA SEFASI — renk sistemi
+   Karakter: dark premium steakhouse · ateş/kömür + turuncu imza
+   Palet afişten örneklendi (logo turuncusu, kömür zemin, kâğıt).
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --char:     #1A1411;   /* kömür siyah — ana koyu zemin (sıcak ton)   */
+  --char-2:   #221A15;   /* bir tık açık kömür — kart/blok ayrımı       */
+  --accent:   #E55D13;   /* ATEŞ turuncusu — marka imzası (logodan)     */
+  --accent-2: #D2481F;   /* kırmızımsı sıcak köz — ikincil accent       */
+  --paper:    #F5EEE2;   /* kâğıt krem — açık zemin                     */
+  --ink:      #17120F;   /* en koyu — açık zemin üstü metin             */
+
+  /* türev */
+  --primary:  var(--char);
+  --light:    var(--paper);
+  --muted-on-dark:  rgba(245, 238, 226, 0.58);
+  --muted-on-light: rgba(23, 18, 15, 0.55);
+}
+
+/* ─── Pair sistemi (z-burger dersi: renk = eşleştirme kuralı) ─── */
+/* Her section bu çiftlerden biriyle DOĞAR; recolor = tek class swap */
+.pair-dark   { background: var(--char);   color: var(--paper); }   /* kömür → kâğıt yazı */
+.pair-paper  { background: var(--paper);  color: var(--ink);  }   /* kâğıt → kömür yazı */
+.pair-orange { background: var(--accent); color: var(--char); }   /* turuncu → kömür yazı */
+
+/* accent metin: koyu zeminde turuncu okunur; açık zeminde köz daha kontrast */
+.pair-dark  .accent,  .on-dark  .accent { color: var(--accent);   }
+.pair-paper .accent,  .on-light .accent { color: var(--accent-2); }
+
+/* ─── Temel ─── */
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--char);
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── GLOBAL ARKAPLAN — site genelinde her sayfa/section'ın arkasında
+   aynı kömür duvar + kıvılcım. Section'lar şeffaf/yarı-şeffaf doğar,
+   bu sabit katman her yerde görünür. (Tek kaynak — her yerde tutarlı.) ─── */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--char) url("/hero/bg.png") center center / cover no-repeat;
+}
+/* koyu vinyet — metin okunurluğu için global hafif karartma */
+.site-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%);
+}
+
+/* italic vurgu imzası — "X _Y_" formülü */
+.em-accent { font-style: italic; color: var(--accent); }
+
+/* ─── Marquee keyframes (MusteriYorumlari) ─── */
+@keyframes scrollLeft  { 0% { transform: translateX(0); }      100% { transform: translateX(-50%); } }
+@keyframes scrollRight { 0% { transform: translateX(-50%); }   100% { transform: translateX(0); } }
+
+/* ─── Scrollbar gizle ─── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
